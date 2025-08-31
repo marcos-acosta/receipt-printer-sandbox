@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "net": "^1.0.2",
+    "node-thermal-printer": "^4.5.0",
+    "pngjs": "^7.0.0",
+    "usb": "^2.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "@types/pngjs": "^6.0.5",
+    "ts-node": "^10.9.2"
+  },
+  "scripts": {
+    "dev": "tsc --watch",
+    "build": "tsc",
+    "test-text": "npx ts-node src/test-tm30.ts text",
+    "test-minimal": "npx ts-node src/test-tm30.ts minimal",
+    "test-small": "npx ts-node src/test-tm30.ts small",
+    "test-image": "npx ts-node src/test-tm30.ts image"
+  }
+}
