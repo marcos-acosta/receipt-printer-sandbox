@@ -16,6 +16,10 @@
     "test-text": "npx ts-node src/test-tm30.ts text",
     "test-minimal": "npx ts-node src/test-tm30.ts minimal",
     "test-small": "npx ts-node src/test-tm30.ts small",
-    "test-image": "npx ts-node src/test-tm30.ts image"
+    "test-image": "npx ts-node src/test-tm30.ts image",
+    "test-scaled": "npx ts-node src/test-tm30.ts scaled",
+    "test-tiled": "npx ts-node src/test-tm30.ts tiled",
+    "test-chunked": "npx ts-node src/test-tm30.ts chunked",
+    "test-scaled-chunked": "npx ts-node src/test-tm30.ts scaled-chunked"
   }
 }

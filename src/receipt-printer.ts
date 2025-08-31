@@ -631,21 +631,3 @@ export function createPrinter(config: PrinterConfig = {}): Printer {
   }
   return printerInstance;
 }
-
-// Usage example:
-const main = async () => {
-  // const imageUtil = new ImageUtil();
-  // const image = imageUtil.loadImageFromFileSystem(
-  //   "/Users/marcos/m/media/ccnyc/2y-anniversary/physical-poster/partiful-poster.png"
-  // );
-  const printer = createPrinter({});
-  await printer.initialize();
-  await printer.printMessage({
-    name: "John Doe",
-    text: "Hello, world!",
-    // image: image,
-  });
-  printer.close();
-};
-
-// main();
