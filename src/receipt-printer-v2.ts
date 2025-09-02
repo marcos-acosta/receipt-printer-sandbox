@@ -520,7 +520,7 @@ const TM30_CONSTANTS = {
   MAX_WIDTH_PIXELS: 512, // Safe max width for TM-M30 (actual is 576)
   MAX_MEMORY_BYTES: 4096, // 8KB memory limit for bitmaps
   GRAYSCALE_THRESHOLD: 128, // Threshold for black/white conversion
-  CHUNK_DELAY_MS: 2000, // Delay between image chunks
+  CHUNK_DELAY_MS: 0, // Delay between image chunks
   BITS_PER_BYTE: 8, // Number of bits per byte
 } as const;
 
@@ -615,12 +615,6 @@ export class Printer {
       0x00, // ESC 3 0 - Set line spacing to 0
     ]);
     await this.adapter!.write(initBuffer);
-
-    // Warm-up sequence: print a small test pattern to stabilize the printer
-    console.log("Warming up printer...");
-    const warmupPattern = this.createWarmupPattern();
-    await this.adapter!.write(warmupPattern);
-    await new Promise((resolve) => setTimeout(resolve, 1000)); // Wait for warmup to complete
 
     // Calculate maximum height that fits in memory limit
     const maxWidth = Math.min(png.width, TM30_CONSTANTS.MAX_WIDTH_PIXELS);

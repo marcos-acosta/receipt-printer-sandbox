@@ -2,8 +2,7 @@
 
 // TM-M30 Testing Utility
 import { createPrinter, ImageUtil } from "./receipt-printer-v2";
-import { createTestImage } from "./create-test-image";
-import { existsSync, readFileSync, writeFileSync } from "fs";
+import { readFileSync, writeFileSync } from "fs";
 import { PNG } from "pngjs";
 
 async function testTM30Images() {
@@ -18,14 +17,6 @@ async function testTM30Images() {
   switch (command) {
     case "text":
       await testText(printerIP);
-      break;
-
-    case "minimal":
-      await testMinimal(printerIP);
-      break;
-
-    case "small":
-      await testSmall(printerIP);
       break;
 
     case "image":
@@ -96,62 +87,6 @@ async function testText(printerIP?: string) {
   }
 }
 
-async function testMinimal(printerIP?: string) {
-  try {
-    const config = printerIP ? { ip: printerIP } : {};
-    const printer = createPrinter(config);
-    await printer.initialize();
-
-    // Create minimal test image (16x8 pixels)
-    const testImagePath = "test-minimal.png";
-    if (!existsSync(testImagePath)) {
-      createTestImage(testImagePath, 16, 8);
-    }
-
-    const imageUtil = new ImageUtil();
-    const testImage = imageUtil.loadImageFromFileSystem(testImagePath);
-
-    await printer.printMessage({
-      text: "Minimal bitmap test:",
-      image: testImage,
-    });
-
-    console.log("Minimal test completed");
-    await printer.cutPaper();
-    await printer.close();
-  } catch (error) {
-    console.error("Minimal test failed:", error);
-  }
-}
-
-async function testSmall(printerIP?: string) {
-  try {
-    const config = printerIP ? { ip: printerIP } : {};
-    const printer = createPrinter(config);
-    await printer.initialize();
-
-    // Create small test image (128x64 pixels)
-    const testImagePath = "test-small.png";
-    // if (!existsSync(testImagePath)) {
-    createTestImage(testImagePath, 512, 128);
-    // }
-
-    const imageUtil = new ImageUtil();
-    const testImage = imageUtil.loadImageFromFileSystem(testImagePath);
-
-    await printer.printMessage({
-      text: "Small bitmap test:",
-      image: testImage,
-    });
-
-    console.log("Small test completed");
-    await printer.cutPaper();
-    await printer.close();
-  } catch (error) {
-    console.error("Small test failed:", error);
-  }
-}
-
 async function testImage(imagePath: string, printerIP?: string) {
   try {
     const config = printerIP ? { ip: printerIP } : {};
@@ -193,7 +128,7 @@ async function testScaled(imagePath: string, printerIP?: string, size = 128) {
     });
 
     console.log(`Scaled test completed (${size}x${size})`);
-    await printer.cutPaper();
+    // await printer.cutPaper();
     await printer.close();
 
     // Clean up temporary file
